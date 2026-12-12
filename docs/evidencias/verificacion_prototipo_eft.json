@@ -1,0 +1,283 @@
+{
+  "fecha": "2026-12-12T22:16:08.046Z",
+  "navegador": "159.0.4402.55",
+  "canal": "chromium",
+  "modo": "HTML local sin conexión; contexto temporal nuevo",
+  "archivo": "index_prototipo.html",
+  "sha256": "45e5857f53adf5957d02d2f1a1d9f105ad278098cdbfb590e04c0d11c11d5278",
+  "verificaciones_aprobadas": [
+    "Doce puntajes y 24 escenarios coinciden exactamente con EV3",
+    "Inicio operativo, doce ID, aviso ético y nombres ocultos",
+    "Búsqueda por ID y selección con teclado",
+    "Acceso denegado por clave incorrecta, rol médico y rol operativo",
+    "Contacto puntual autorizado para una sola cita",
+    "Explicación y escenario de la cita seleccionada",
+    "Registro de contacto y seguimiento",
+    "SMS simulado, comprobante y registro operativo",
+    "Jefatura autorizada, auditoría y regreso inmediato a operación",
+    "Inactividad bloquea la sesión y cierra un diálogo con identidad",
+    "Recarga restablece operación y conserva historial de gestiones",
+    "SMS y nota heredados se protegen al cambiar de vista y reintentar",
+    "Ficha adaptable y utilizable en escritorio, tableta y móvil",
+    "Ningún error JavaScript ni solicitud HTTP durante el recorrido offline"
+  ],
+  "modelo": {
+    "referencia": "007b6745a7fd195e1e0396652bef980f1e28376b",
+    "modelos_sha256": "e9ecd4b0ba62e814c95886f23f6b23f981db72d1ee04bdc57958773f34838b88",
+    "arboles": 1050,
+    "variables": 38,
+    "artefactos_sha256": {
+      "models/mejor_modelo_lgbm.joblib": "d1f826f6c2da2c7eafbaef085c3c2e2249e20eedd0356d651969b139bb94edac",
+      "models/metricas.json": "ea5669375ca105c523ca6bf3e172b5513707c0c1d55bfb29e5625d997c37cec2",
+      "models/mejores_hiperparametros.json": "4f6e2459748d4418e1a9f27f550eeff76d5366b07c83d954b05e301fbfc17673"
+    },
+    "citas": [
+      {
+        "id": "AM-2401",
+        "probabilidad": 0.5741995530954621
+      },
+      {
+        "id": "AM-2402",
+        "probabilidad": 0.1585540976049396
+      },
+      {
+        "id": "AM-2403",
+        "probabilidad": 0.05470499268687764
+      },
+      {
+        "id": "AM-2404",
+        "probabilidad": 0.32548752978864715
+      },
+      {
+        "id": "AM-2405",
+        "probabilidad": 0.1365385676790652
+      },
+      {
+        "id": "AM-2406",
+        "probabilidad": 0.015809418502355357
+      },
+      {
+        "id": "AM-2407",
+        "probabilidad": 0.47268194082265297
+      },
+      {
+        "id": "AM-2408",
+        "probabilidad": 0.27176603829419704
+      },
+      {
+        "id": "AM-2409",
+        "probabilidad": 0.1781537378033235
+      },
+      {
+        "id": "AM-2410",
+        "probabilidad": 0.2646574081597695
+      },
+      {
+        "id": "AM-2411",
+        "probabilidad": 0.027130804248010912
+      },
+      {
+        "id": "AM-2412",
+        "probabilidad": 0.40849915649115287
+      }
+    ],
+    "escenarios": 24,
+    "diferencia_maxima": 0
+  },
+  "disenos": [
+    {
+      "ancho": 1440,
+      "alto": 960,
+      "ancho_ficha": 446,
+      "proporcion": 0.37416107382550334,
+      "disposicion": "sticky",
+      "apilada": false,
+      "ancho_documento": 1440,
+      "botones": [
+        {
+          "accion": "explain",
+          "alto": 44
+        },
+        {
+          "accion": "sms",
+          "alto": 46
+        },
+        {
+          "accion": "directory",
+          "alto": 77.59375
+        },
+        {
+          "accion": "contact",
+          "alto": 77.59375
+        },
+        {
+          "accion": "follow",
+          "alto": 77.59375
+        }
+      ]
+    },
+    {
+      "ancho": 1280,
+      "alto": 720,
+      "ancho_ficha": 388.4375,
+      "proporcion": 0.3738570741097209,
+      "disposicion": "sticky",
+      "apilada": false,
+      "ancho_documento": 1280,
+      "botones": [
+        {
+          "accion": "explain",
+          "alto": 44
+        },
+        {
+          "accion": "sms",
+          "alto": 46
+        },
+        {
+          "accion": "directory",
+          "alto": 77.59375
+        },
+        {
+          "accion": "contact",
+          "alto": 77.59375
+        },
+        {
+          "accion": "follow",
+          "alto": 77.59375
+        }
+      ]
+    },
+    {
+      "ancho": 1024,
+      "alto": 768,
+      "ancho_ficha": 336.71875,
+      "proporcion": 0.3741319444444444,
+      "disposicion": "sticky",
+      "apilada": false,
+      "ancho_documento": 1024,
+      "botones": [
+        {
+          "accion": "explain",
+          "alto": 44
+        },
+        {
+          "accion": "sms",
+          "alto": 46
+        },
+        {
+          "accion": "directory",
+          "alto": 77.59375
+        },
+        {
+          "accion": "contact",
+          "alto": 77.59375
+        },
+        {
+          "accion": "follow",
+          "alto": 77.59375
+        }
+      ]
+    },
+    {
+      "ancho": 768,
+      "alto": 1024,
+      "ancho_ficha": 651,
+      "proporcion": 1,
+      "disposicion": "static",
+      "apilada": true,
+      "ancho_documento": 768,
+      "botones": [
+        {
+          "accion": "explain",
+          "alto": 44
+        },
+        {
+          "accion": "sms",
+          "alto": 46
+        },
+        {
+          "accion": "directory",
+          "alto": 60.796875
+        },
+        {
+          "accion": "contact",
+          "alto": 60.796875
+        },
+        {
+          "accion": "follow",
+          "alto": 60.796875
+        }
+      ]
+    },
+    {
+      "ancho": 390,
+      "alto": 844,
+      "ancho_ficha": 366,
+      "proporcion": 1,
+      "disposicion": "static",
+      "apilada": true,
+      "ancho_documento": 390,
+      "botones": [
+        {
+          "accion": "explain",
+          "alto": 44
+        },
+        {
+          "accion": "sms",
+          "alto": 46
+        },
+        {
+          "accion": "directory",
+          "alto": 77.59375
+        },
+        {
+          "accion": "contact",
+          "alto": 77.59375
+        },
+        {
+          "accion": "follow",
+          "alto": 77.59375
+        }
+      ]
+    },
+    {
+      "ancho": 320,
+      "alto": 640,
+      "ancho_ficha": 296,
+      "proporcion": 1,
+      "disposicion": "static",
+      "apilada": true,
+      "ancho_documento": 320,
+      "botones": [
+        {
+          "accion": "explain",
+          "alto": 44
+        },
+        {
+          "accion": "sms",
+          "alto": 46
+        },
+        {
+          "accion": "directory",
+          "alto": 77.59375
+        },
+        {
+          "accion": "contact",
+          "alto": 77.59375
+        },
+        {
+          "accion": "follow",
+          "alto": 77.59375
+        }
+      ]
+    }
+  ],
+  "errores_javascript": [],
+  "solicitudes_http": [],
+  "capturas": [
+    "agenda_operativa_eft.png",
+    "ficha_movil_eft.png",
+    "acceso_restringido_eft.png"
+  ],
+  "alcance": "Verificación funcional con datos y credenciales de demostración. El efecto sobre sesgo de confirmación requiere evaluación comparativa con usuarios."
+}
