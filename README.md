@@ -94,27 +94,15 @@ El proyecto culmina en la interfaz interactiva autónoma contenida en **[index_p
 * **Persistencia Local:** Las acciones registradas (llamadas, confirmaciones, notas de seguimiento) se guardan en `localStorage` del navegador.
 * **Mensajería simulada:** Permite editar plantillas, simular los estados de entrega de Twilio, consultar intentos y reintentar. La entregabilidad O2 usa entregas confirmadas / intentos enviados. No envía SMS reales ni se conecta a Twilio.
 
+[Presentación del Examen Final Transversal](docs/Hospital_Aurora_EFT.pptx)
+
 ### Guion de Demostración (3 Minutos)
 
-1. **Presentación de la Agenda:** Abre [index_prototipo.html](index_prototipo.html) (presiona `F11` para pantalla completa). Se presenta la jornada del turno mañana (20 de mayo de 2016) con 12 pacientes simulados. Observa los tres indicadores superiores: total de citas, citas prioritarias sobre el umbral y pacientes contactados.
-2. **Priorización y Gestión de Riesgo:**
-   - Activa el filtro **Para revisión** y ordena por hora o por mayor riesgo.
-   - Selecciona a la paciente **Clara Azevedo** (estimación de riesgo inicial ~57.4%).
-   - Presiona **Simular SMS con Twilio**, elige **Entrega confirmada** y pulsa **Simular envío**. El comprobante muestra estados simulados y se incorpora al registro.
-   - Cierra el comprobante, pulsa **Registrar contacto → Asistencia confirmada** y observa la actualización del indicador de contactos.
-3. **Explicabilidad del Puntaje (SHAP):**
-   - En la ficha de Clara, pulsa **Ver explicación** o entra en **Análisis del riesgo**.
-   - Compara su probabilidad contra el umbral de corte.
-   - En la sección *«¿Qué influyó más en su puntaje?»*, identifica las variables determinantes (tiempo de espera, inasistencias previas, etc.).
-4. **Simulación de Escenarios ("What-If"):**
-   - En la misma ventana de explicación, reduce la anticipación de la cita a 0 días (*same-day appointment*).
-     - Observa el cambio en el puntaje predicho y la diferencia en puntos porcentuales. Es una comparación hipotética del modelo, no una medición del efecto causal de cambiar la espera.
-5. **Selector de Criterio / Umbral:**
-   - En la barra lateral o cabecera, conmuta el umbral de **Máximo F1 (0.2219)** a **Recall objetivo 65% (0.2508)**.
-   - Observa cómo se recalculan las alertas de riesgo y las tarjetas de métricas históricas de validación cruzada.
-6. **Reinicio del Simulacro:** Pulsa **Reiniciar simulacro** para vaciar la bitácora local y preparar otra presentación.
+1. Abre la agenda y busca **AM-2401**. La ficha operativa muestra la cita de las 08:00 y el riesgo estimado de 57,4 %.
+2. Desde la ficha, abre la explicación y cambia la anticipación a cero. El escenario hipotético muestra 6,6 %. Vuelve a la agenda para registrar contacto, seguimiento o un SMS simulado.
+3. Prueba el selector de vista. Una cuenta ficticia de dirección o jefatura autorizada puede abrir la agenda nominal. Vuelve a la vista operativa antes de continuar la priorización.
 
-En **Mensajería SMS** se pueden simular entregas fallidas, reintentos y confirmaciones posteriores. Cada intento tiene su comprobante. La tasa mostrada es un indicador de la jornada ficticia y no acredita entregabilidad real. El [guion de la demo](docs/README-de-demo.md) explica la secuencia y sus indicadores.
+La guía incluye los códigos públicos de demostración, la consulta individual de contacto y las condiciones para un piloto. [Guía del prototipo EFT](docs/README-de-demo.md)
 
 ---
 
@@ -282,7 +270,7 @@ El cuaderno 02 regenera el CSV limpio. El 05 reutiliza `models/mejores_hiperpara
 
 Jira registra 14 de 15 tareas finalizadas. T13 sigue en curso porque los materiales están terminados y falta exponer. Las seis jornadas de seguimiento se documentan retrospectivamente; las fechas de ejecución declaradas se distinguen de las fechas automáticas del sistema.
 
-El entrenamiento completo se reprodujo con Python 3.12.4 tras reparar la ruta del entorno local. Las métricas coincidieron con las vigentes con tolerancia absoluta de 1e-9; durante esa prueba se conservaron las huellas del modelo, las métricas y el HTML entonces vigente. El HTML fue reemplazado después por la versión EV3 de mensajería; su modelo integrado se conserva sin cambios. El [resultado histórico de reproducción](docs/evidencias/reproduccion_entrenamiento_2026-11-23.json) y las capturas con fecha del 23/nov corresponden a la versión anterior. Los PDF y la presentación de esa entrega también reflejan ese corte; para el recorrido y controles actuales, consultar el [guion EV3](docs/README-de-demo.md).
+El entrenamiento completo se reprodujo con Python 3.12.4 tras reparar la ruta del entorno local. Las métricas coincidieron con las vigentes con tolerancia absoluta de 1e-9; durante esa prueba se conservaron las huellas del modelo, las métricas y el HTML entonces vigente. El HTML fue reemplazado después por la versión EV3 de mensajería; su modelo integrado se conserva sin cambios. El [resultado histórico de reproducción](docs/evidencias/reproduccion_entrenamiento_2026-11-23.json) y las capturas con fecha del 23/nov corresponden a la versión anterior. Los PDF y la presentación de esa entrega también reflejan ese corte; para el recorrido y controles actuales, consultar el [guion EFT](docs/README-de-demo.md).
 
 El 26 de noviembre se reprodujeron los dos notebooks y se contrastaron el estimador anterior, el actual y el prototipo. La comprobación incluye las predicciones de una muestra fija de 1.000 citas. [Evidencia de la refactorización](docs/evidencias/refactorizacion_notebooks_2026-11-26.json)
 
@@ -294,7 +282,7 @@ Toda la documentación técnica, estratégica y metodológica se encuentra centr
 * **[`docs/T03-diccionario-datos.md`](docs/T03-diccionario-datos.md):** Ficha técnica de la fuente Kaggle y glosario de las 14 variables originales.
 * **[`docs/T04-calidad-datos.md`](docs/T04-calidad-datos.md):** Reporte de auditoría de datos, tratamiento de edades atípicas y coherencia temporal de fechas.
 * **[`docs/INFORME_MODELO_ML.md`](docs/INFORME_MODELO_ML.md):** Informe técnico completo del ciclo de vida del modelo ML, formulación matemática del suavizado bayesiano, curvas ROC/PR OOF e instrucciones de integración.
-* **[`docs/README-de-demo.md`](docs/README-de-demo.md):** Guion y especificaciones de la demo EV3.
+* **[`docs/README-de-demo.md`](docs/README-de-demo.md):** Guion de la demo EFT, accesos ficticios y gobernanza.
 
 ---
 

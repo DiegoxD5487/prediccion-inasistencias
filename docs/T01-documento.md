@@ -35,6 +35,9 @@ Creación de una demo/prototipo basada en la utilización de un modelo de ML que
 | R6 | Sobrecostos                         | Superación del presupuesto estimado.                                | Seguimiento financiero y revisión de costos.                  |
 | R7 | Transferencia de datos Brasil-Chile | El modelo podría no funcionar adecuadamente en el contexto chileno. | Validar posteriormente con datos locales.                     |
 | R8 | Mal uso de las predicciones         | Decisiones injustas sobre las citas médicas.                        | Mantener supervisión y decisiones humanas.                    |
+| R9 | Sesgo de confirmación del personal al reconocer una identidad junto a un puntaje | Atención desigual, interpretación del riesgo como certeza y contactos condicionados por una experiencia previa. | Priorizar por ID de cita, separar el contacto individual y la consulta nominal autorizada, registrar accesos y mantener el aviso ético y la decisión humana. |
+
+**Riesgo residual de R9.** Un horario, la unidad, el historial conocido o un puntaje alto pueden influir en la interpretación aun con la identidad oculta. También puede producirse una asociación al realizar el contacto. El responsable del piloto debe evaluar esa influencia con casos equivalentes antes de atribuir un cambio de conducta al diseño. [Criterios de aceptación y evaluación EFT](EFT_privacidad_y_validacion.md)
 
 ### **3. Restricciones del proyecto**
 

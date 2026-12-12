@@ -16,7 +16,11 @@
 
 ### Actualización posterior del prototipo
 
-El `index.html` vigente incorpora la versión EV3 de la agenda y mensajería simulada, recibida después del corte documentado a continuación. Incluye plantillas, comprobantes, estados de entrega y reintentos de SMS ficticios. No envía mensajes reales ni establece una conexión con Twilio. La definición de entregabilidad y el recorrido se detallan en [README-de-demo.md](README-de-demo.md). Los informes PDF, la presentación, las capturas y las huellas del corte anterior conservan su carácter histórico y pueden mostrar la interfaz previa. La revisión del 26 de noviembre reprodujo los dos notebooks, conservó los 1.050 árboles y las 38 variables e incorporó a la demo los umbrales exactos y el baseline formal. [Evidencia técnica](evidencias/refactorizacion_notebooks_2026-11-26.json)
+El prototipo presentado en EV3 incorporó la versión de la agenda y mensajería simulada, recibida después del corte documentado a continuación. Incluye plantillas, comprobantes, estados de entrega y reintentos de SMS ficticios. No envía mensajes reales ni establece una conexión con Twilio. La definición de entregabilidad y el recorrido se detallan en [README-de-demo.md](README-de-demo.md). Los informes PDF, la presentación, las capturas y las huellas del corte anterior conservan su carácter histórico y pueden mostrar la interfaz previa. La revisión del 26 de noviembre reprodujo los dos notebooks, conservó los 1.050 árboles y las 38 variables e incorporó a la demo los umbrales exactos y el baseline formal. [Evidencia técnica](evidencias/refactorizacion_notebooks_2026-11-26.json)
+
+### Preparación del EFT tras la defensa EV3
+
+El docente observó que mostrar el nombre junto al puntaje podía condicionar la decisión del personal y que la ficha tenía poco espacio. La revisión EFT incorpora priorización por ID, consulta individual de contacto, acceso nominal restringido y una ficha adaptable. La evaluación funcional del software y la evaluación con usuarios responden a preguntas distintas. [Cambios, requisitos y protocolo de evaluación](EFT_privacidad_y_validacion.md)
 
 ### Estado consolidado tras actualización de Jira
 
