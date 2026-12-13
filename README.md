@@ -1,120 +1,62 @@
-# Predicción de Inasistencias a Citas Médicas · Hospital Aurora
+# Hospital Aurora — Predicción de inasistencias a citas médicas
 
-Prototipo integral de ciencia de datos y aprendizaje automático (*Machine Learning*) orientado a la gestión hospitalaria. El proyecto aborda la problemática de la inasistencia de pacientes a consultas programadas (*No-show*), abarcando desde la auditoría y depuración de datos crudos hasta el entrenamiento de un modelo **LightGBM** de alto rendimiento y su culminación en una **demostración interactiva autónoma en navegador ([index_prototipo.html](index_prototipo.html))**.
+**Examen Final Transversal de Gestión de Proyectos de Datos (SCY1102)**
 
----
+Duoc UC, sección 002D, diciembre de 2026.
 
-## 📌 Tabla de Contenidos
+Si el equipo de coordinación puede contactar a 20 de cada 100 personas, ¿qué citas debería revisar primero? Hospital Aurora es un caso de estudio que combina un modelo LightGBM con una agenda interactiva para priorizar recordatorios. La decisión de contactar queda en manos del personal. El sistema nunca cancela, rechaza ni reasigna citas automáticamente.
 
-1. [Visión General del Proyecto](#-visión-general-del-proyecto)
-2. [Problema de Negocio y Objetivos](#-problema-de-negocio-y-objetivos)
-3. [Demostración Interactiva (`index.html`)](#-demostración-interactiva-indexhtml)
-   - [Características del Prototipo](#características-del-prototipo)
-   - [Guion de Demostración (3 Minutos)](#guion-de-demostración-3-minutos)
-4. [Flujo de Trabajo y Pipeline de Datos](#-flujo-de-trabajo-y-pipeline-de-datos)
-5. [Modelo Predictivo y Resultados](#-modelo-predictivo-y-resultados)
-   - [Ingeniería de Características y Prevención de Fuga](#ingeniería-de-características-y-prevención-de-fuga)
-   - [Validación Cruzada y Comparativa contra Baseline](#validación-cruzada-y-comparativa-contra-baseline)
-   - [Umbrales de Decisión Operativos](#umbrales-de-decisión-operativos)
-6. [Estructura del Repositorio](#-estructura-del-repositorio)
-7. [Guía de Instalación y Reproducción](#-guía-de-instalación-y-reproducción)
-8. [Documentación del Proyecto (`/docs`)](#-documentación-del-proyecto-docs)
-9. [Supuestos, Ética y Limitaciones](#-supuestos-ética-y-limitaciones)
-10. [Equipo](#-equipo)
+## Entrega del examen
 
----
+| Material | Contenido |
+| --- | --- |
+| [Informe ejecutivo en PDF](docs/Informe_EFT_Hospital_Aurora.pdf) y [Word](docs/Informe_EFT_Hospital_Aurora.docx) | Factibilidad, requisitos priorizados, costos, riesgos y matriz de los siete indicadores de la pauta. |
+| [Presentación del EFT](docs/Hospital_Aurora_EFT.pptx) | 15 diapositivas para una exposición de 10 minutos, con capturas de Jira y del sistema. |
+| [Agenda interactiva](index_prototipo.html) | Modelo integrado, explicación del riesgo, escenarios hipotéticos y seguimiento de contactos. |
+| [Seguimiento en Jira](docs/evidencias/Jira_EFT_2026-12-12.md) y [control de desviaciones](output/pdf/Registro_Control_Desviaciones_Actualizado.pdf) | Avance por tarea, desviación de T06 y T07 y medidas de recuperación. |
+| [Requisitos de privacidad](docs/EFT_privacidad_y_validacion.md) y [resultados de las pruebas](docs/evidencias/verificacion_prototipo_eft.json) | Cambios posteriores a la EV3, permisos simulados y comparación de predicciones. |
 
-## 🏥 Visión General del Proyecto
+## Cómo probar la agenda
 
-En los sistemas de salud públicos y ambulatorios, una proporción considerable de citas médicas agendadas se pierde debido a inasistencias no notificadas. Esto provoca subutilización de especialistas y pabellones, costos operacionales innecesarios, retraso de diagnósticos críticos y saturación de los servicios de urgencia.
+1. Descarga el repositorio y abre [index.html](index.html) en un navegador. También puedes descargar y abrir directamente [index_prototipo.html](index_prototipo.html). La agenda funciona sin servidor, conexión ni instalación de Python.
+2. Busca **AM-2401**. La ficha de las 08:00 muestra un riesgo estimado del **57,4 %** sin revelar el nombre.
+3. En **Ver explicación**, revisa los aportes SHAP y cambia la anticipación a cero días. El modelo estima un **6,6 %** para ese escenario hipotético. Restablece el escenario para volver a la cita original.
+4. Usa **Enviar SMS con Twilio**, revisa el mensaje y consulta el comprobante. El número es ficticio y el envío se simula localmente. Puedes registrar el contacto y dejar un seguimiento.
 
-Este proyecto desarrolla una solución analítica de extremo a extremo que:
-1. **Audita y transforma** más de 110.000 citas médicas del dataset *Medical Appointment No Shows* (Kaggle).
-2. **Entrena y optimiza** un modelo predictivo basado en Gradient Boosting (**LightGBM**, 1.050 árboles) calibrado para clasificar el riesgo de inasistencia mediante validación estricta por paciente (`GroupKFold`).
-3. **Despliega un simulacro interactivo de gestión hospitalaria en un archivo único ([index_prototipo.html](index_prototipo.html))**, capaz de ejecutar el modelo completo en JavaScript del lado del cliente, calcular explicaciones locales tipo SHAP y simular escenarios "what-if" sin requerir servidores, backend ni conexión a internet.
+La [guía de uso](docs/README-de-demo.md) explica cómo probar los permisos y los estados de entrega. Usa exclusivamente datos ficticios. El navegador conserva las gestiones en almacenamiento local y los controles de acceso de esta versión son simulados.
 
----
+## Resultados y límites
 
-## 🎯 Problema de Negocio y Objetivos
+La base pública de Brasil de 2016 contiene 110.527 citas. Tras excluir seis registros inconsistentes quedaron 110.521 citas de 62.298 pacientes, con 22.314 inasistencias (20,2 %).
 
-### El Reto Operativo
-* **Etiqueta Objetivo:** `No-show` (`True` / `1` = el paciente **no asistió** a su cita).
-* **Desbalance de Clases:** ~79.8% asistencias vs. **20.2% inasistencias**.
-* **Impacto:** Pérdida de horas profesionales, medicamentos e insumos perecibles, y dilatación de listas de espera.
+| Indicador | Resultado | Interpretación |
+| --- | --- | --- |
+| Ausencias en el 20 % de citas con mayor riesgo | 40,28 % | La lista concentra aproximadamente el doble de ausencias que una selección aleatoria del mismo tamaño. |
+| Lift del primer 20 % | 2,014 por paciente y 1,888 en la evaluación temporal | Ambas evaluaciones históricas superan la meta de 1,50. Falta validar con datos locales. |
+| Pruebas funcionales | 14 de 14 aprobadas | Los 12 puntajes y los 24 escenarios evaluados coincidieron con la EV3. |
 
-### Criterios de Éxito y KPIs (según [`docs/T02-problema_user_y_kpis.md`](docs/T02-problema_user_y_kpis.md))
+El modelo estima el riesgo de una cita. Para conocer el efecto de los recordatorios sobre la asistencia se propone un piloto supervisado con un grupo comparador y el mismo cupo de contactos.
 
-| Categoría | KPI | Meta de Referencia | Estado del Modelo |
-| :--- | :--- | :---: | :---: |
-| **Desempeño** | **M1. Recall de inasistencias** | $\ge 0.65$ | **Cumple (0.6500 a 0.7401)** |
-| **Priorización** | **M2. Lift@20 (Quintil superior)** | $\ge 1.50$ | **Cumple (2.0140)** |
-| **Operación** | **O1. Cobertura de priorización** | $18\% - 22\%$ | Depende del umbral y de las citas de la demo |
-| **Operación** | **O2. Entregabilidad SMS** | $\ge 95\%$ | Simulada; no mide entregas reales |
-| **Gobernanza** | **G3. Intervención no destructiva** | **0 cancelaciones automáticas** | **Cumple (0)** |
-| **Calidad** | **D1. Completitud de atributos** | $\ge 98\%$ | **Cumple (100%)** |
+## Gestión del proyecto y mejoras del EFT
 
-> [!IMPORTANT]
-> **Human-in-the-Loop:** El modelo **nunca** cancela, rechaza ni reasigna citas automáticamente. Su única función es clasificar y ordenar las citas por riesgo para que el equipo clínico priorice llamadas de confirmación, recordatorios SMS personalizados o rescate de cupos.
+El equipo aplicó PMBOK para delimitar la entrega, CRISP-DM para organizar el análisis, DAMA-DMBOK para documentar y validar datos y Kanban para seguir tareas en Jira. Durante las seis jornadas de noviembre, una interrupción retrasó el análisis y el modelo de referencia. El equipo redistribuyó el trabajo y retomó la evaluación el 20 de noviembre.
 
----
+Al **12 de diciembre de 2026**, Jira registraba **16 de 17 tareas finalizadas (94,1 %)**. La presentación de la EV3 (T13) y la mejora de privacidad (T16) estaban cerradas. La exposición del EFT (T17) seguía en curso. Este porcentaje considera tareas con igual peso y excluye las épicas.
 
-## 💻 Demostración Interactiva (`index.html`)
+Tras la EV3 se amplió la ficha y se ocultaron los nombres durante la priorización para mitigar el sesgo de confirmación. La consulta del teléfono se limita a una cita. La vista nominal exige autorización de dirección o jefatura, registra accesos y se bloquea por inactividad. Su efecto sobre las decisiones del personal sigue pendiente de evaluación con usuarios.
 
-El proyecto culmina en la interfaz interactiva autónoma contenida en **[index_prototipo.html](index_prototipo.html)**.
+El análisis financiero compara **$4.130.230 CLP** para SMS con apoyo puntual y **$4.891.467 CLP** para llamadas manuales durante el primer año, bajo el supuesto de 2.000 contactos. La diferencia es una estimación. Antes de operar se deben cotizar la integración y los reintentos, validar los requisitos con el hospital y aplicar controles de seguridad en servidor.
 
-```
-                  ┌──────────────────────────────────────────────┐
-                  │          Hospital Aurora · Agenda            │
-                  │   Turno Mañana · 20 de mayo de 2016          │
-                  └──────────────────────┬───────────────────────┘
-                                         │
-                 ┌───────────────────────┴───────────────────────┐
-                 ▼                                               ▼
-     ┌────────────────────────┐                     ┌────────────────────────┐
-     │  Scoring en Vivo JS    │                     │  Gestión y Contacto    │
-     │  1.050 árboles LightGBM│                     │  Bitácora, SMS, Estado │
-     └───────────┬────────────┘                     └───────────┬────────────┘
-                 │                                               │
-                 └───────────────────────┬───────────────────────┘
-                                         │
-                 ┌───────────────────────┴───────────────────────┐
-                 ▼                                               ▼
-     ┌────────────────────────┐                     ┌────────────────────────┐
-     │  Explicabilidad (SHAP) │                     │  Simulación Hipotética │
-     │  Aportes en log-odds   │                     │  Escenarios "What-If"  │
-     └────────────────────────┘                     └────────────────────────┘
-```
+## Evidencias y documentación técnica
 
-### Características del Prototipo
-* **Zero-Cost & Zero-Dependencies:** No requiere instalar Node.js, Python, bases de datos ni servicios en la nube. Abre directamente con doble clic en navegadores modernos (Chrome, Edge, Firefox).
-* **Inferencia Local en el Navegador:** Integra los **1.050 árboles de decisión** del modelo serializado (`mejor_modelo_lgbm.joblib`) directamente en código JavaScript optimizado, evaluando todas las ramificaciones y transformaciones numéricas/categóricas al instante.
-* **Triage Clínico y Priorización:** Permite alternar entre orden cronológico y orden por puntaje de riesgo, filtrando citas que superan el umbral operativo.
-* **Explicabilidad Transparente (XAI):** Muestra descomposiciones locales tipo SHAP para cada paciente en unidades log-odds, identificando qué factores aumentan o reducen la probabilidad predicha.
-* **Simulación "What-If":** Permite al usuario manipular variables como días de anticipación de reserva para observar en tiempo real la variación en la probabilidad de asistencia.
-* **Persistencia Local:** Las acciones registradas (llamadas, confirmaciones, notas de seguimiento) se guardan en `localStorage` del navegador.
-* **Mensajería simulada:** Permite editar plantillas, simular los estados de entrega de Twilio, consultar intentos y reintentar. La entregabilidad O2 usa entregas confirmadas / intentos enviados. No envía SMS reales ni se conecta a Twilio.
-
-### Examen Final Transversal
-
-- [Presentación de 15 diapositivas](docs/Hospital_Aurora_EFT.pptx)
-- Informe ejecutivo y matriz de evaluación en [PDF](docs/Informe_EFT_Hospital_Aurora.pdf) y [Word](docs/Informe_EFT_Hospital_Aurora.docx)
-- [Seguimiento de las 17 tareas en Jira](docs/evidencias/Jira_EFT_2026-12-12.md)
-
-La exposición reserva nueve minutos para el relato y un minuto para pausas y transiciones.
-
-### Guion de Demostración (3 Minutos)
-
-1. Abre la agenda y busca **AM-2401**. La ficha operativa muestra la cita de las 08:00 y el riesgo estimado de 57,4 %.
-2. Desde la ficha, abre la explicación y cambia la anticipación a cero. El escenario hipotético muestra 6,6 %. Vuelve a la agenda para registrar contacto, seguimiento o un SMS simulado.
-3. Prueba el selector de vista. Una cuenta ficticia de dirección o jefatura autorizada puede abrir la agenda nominal. Vuelve a la vista operativa antes de continuar la priorización.
-
-La guía incluye los códigos públicos de demostración, la consulta individual de contacto y las condiciones para un piloto. [Guía del prototipo EFT](docs/README-de-demo.md)
-
----
+- [Informe general](docs/INFORME_GENERAL_PROYECTO.md) e [informe del modelo](docs/INFORME_MODELO_ML.md). Los registros de noviembre documentan la fase previa al examen.
+- [T01. Alcance y riesgos](docs/T01-documento.md), [T02. Indicadores](docs/T02-problema_user_y_kpis.md), [T03. Diccionario](docs/T03-diccionario-datos.md) y [T04. Calidad](docs/T04-calidad-datos.md).
+- [Datos](data/), [modelo entrenado](models/mejor_modelo_lgbm.joblib), [hiperparámetros de Optuna](models/mejores_hiperparametros.json) y [métricas](models/metricas.json).
+- [Verificación automática del EFT](docs/evidencias/verificar_prototipo_eft.mjs) y [evidencias del proyecto](docs/evidencias/).
 
 ## 🔄 Flujo de Trabajo y Pipeline de Datos
 
-El desarrollo siguió un ciclo riguroso y reproducible a través de los notebooks del repositorio:
+Los cinco [notebooks](notebooks/) documentan la preparación, la exploración y la evaluación del modelo.
 
 ```mermaid
 flowchart TD
@@ -125,7 +67,7 @@ flowchart TD
     D --> F["04_Baselines.ipynb<br>Dummy Classifier y Regresión Logística"]
     D --> G["05_Modelamiento.ipynb<br>Ingeniería Causal + LightGBM + Optuna"]
     G --> H["Artefacto Serializado<br>models/mejor_modelo_lgbm.joblib"]
-    H --> I["Prototipo Interactivo en Navegador<br>index.html (Árboles JS + Interfaz)"]
+    H --> I["Prototipo Interactivo en Navegador<br>index_prototipo.html (Árboles JS + Interfaz)"]
 ```
 
 ### Resumen de Fases Analíticas
@@ -193,53 +135,9 @@ El modelo ofrece dos puntos de corte calibrados con predicciones fuera de pliegu
 
 ---
 
-## 📁 Estructura del Repositorio
+## Reproducción del entrenamiento
 
-```text
-prediccion-inasistencias/
-│
-├── index.html                               # Acceso al prototipo
-├── index_prototipo.html                     # Demostración interactiva autónoma (1.050 árboles JS)
-├── README.md                                # Documentación principal del proyecto
-├── requirements.txt                         # Dependencias de Python fijadas
-│
-├── docs/                                    # Documentación técnica y de gestión del proyecto
-│   ├── INFORME_GENERAL_PROYECTO.md          # Informe general de desarrollo, metodologías y cronograma
-│   ├── T01-documento.md                     # Alcance, supuestos, riesgos, restricciones y Kanban
-│   ├── T02-problema_user_y_kpis.md          # Definición de negocio, usuario y matriz de KPIs
-│   ├── T03-diccionario-datos.md             # Diccionario y metadatos de variables crudas
-│   ├── T04-calidad-datos.md                 # Informe de auditoría y perfilamiento de datos
-│   ├── INFORME_MODELO_ML.md                 # Informe técnico exhaustivo de ingeniería y ML
-│   └── README-de-demo.md                    # Documentación original del prototipo y guion
-│
-├── data/                                    # Repositorio de datos
-│   ├── KaggleV2-May-2016.csv                # Dataset crudo original (110.527 filas)
-│   └── citas_medicas_preprocesadas.csv      # Dataset limpio y depurado (110.521 filas)
-│
-├── models/                                  # Artefactos del modelo predictivo
-│   ├── mejor_modelo_lgbm.joblib             # Modelo entrenado con 100% de datos (12.8 MB)
-│   ├── metricas.json                        # Registro formal de métricas OOF y temporales
-│   ├── mejores_hiperparametros.json         # Parámetros seleccionados por Optuna
-│   └── README.md                            # Ficha técnica del modelo y código de inferencia
-│
-└── notebooks/                               # Cuadernos Jupyter secuenciales
-    ├── 01_Perfilamiento.ipynb               # 01: Calidad inicial y tipificación
-    ├── 02_Preprocesamiento.ipynb            # 02: Limpieza, filtros y exportación del CSV limpio
-    ├── 03_EDA.ipynb                         # 03: Análisis exploratorio de datos
-    ├── 04_Baselines.ipynb                   # 04: Modelos base de referencia
-    └── 05_Modelamiento.ipynb                # 05: Pipeline de modelamiento, OOF y exportación
-```
-
----
-
-## 🚀 Guía de Instalación y Reproducción
-
-### 1. Ejecutar la Demo Interactiva (Sin Instalación)
-Para explorar la demostración de gestión hospitalaria:
-1. Haz doble clic en **[index_prototipo.html](index_prototipo.html)** para abrirlo en cualquier navegador web moderno.
-2. No requiere servidor local, conexión a internet ni dependencias adicionales.
-
-### 2. Configuración del Entorno de Machine Learning (Python)
+### Configuración del Entorno de Machine Learning (Python)
 Para reentrenar modelos o ejecutar los notebooks analíticos:
 
 ```powershell
@@ -254,7 +152,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 3. Reproducir los datos y el modelo
+### Reproducir los datos y el modelo
 
 Ejecutar desde la raíz con Python 3.12. Con el entorno virtual instalado, ejecutar los cuadernos en orden usando la raíz del repositorio como directorio de trabajo.
 
@@ -264,40 +162,6 @@ Ejecutar desde la raíz con Python 3.12. Con el entorno virtual instalado, ejecu
 ```
 
 El cuaderno 02 regenera el CSV limpio. El 05 reutiliza `models/mejores_hiperparametros.json` y exporta el estimador y `models/metricas.json`. La configuración publicada usa 1.050 árboles, 118 hojas, profundidad 12 y tasa de aprendizaje 0.010458503793355878. La opción `EJECUTAR_OPTUNA` permite explorar hasta 40 ensayos con tres pliegues por paciente. Está desactivada en la reproducción.
-
----
-
-## 📚 Documentación del Proyecto (`/docs`)
-
-### Entrega consolidada del 23 de noviembre de 2026
-
-- [Registro actualizado de desviaciones](output/pdf/Registro_Control_Desviaciones_Actualizado.pdf): incidente T06/T07, respuesta, recuperación declarada y consolidación administrativa, sin horas de retraso.
-- [Evidencias técnicas y de seguimiento](docs/evidencias/): capturas, métricas reproducidas y cortes de estado. Los enlaces a Jira requieren acceso al tablero.
-
-Jira registra 14 de 15 tareas finalizadas. T13 sigue en curso porque los materiales están terminados y falta exponer. Las seis jornadas de seguimiento se documentan retrospectivamente; las fechas de ejecución declaradas se distinguen de las fechas automáticas del sistema.
-
-El entrenamiento completo se reprodujo con Python 3.12.4 tras reparar la ruta del entorno local. Las métricas coincidieron con las vigentes con tolerancia absoluta de 1e-9; durante esa prueba se conservaron las huellas del modelo, las métricas y el HTML entonces vigente. El HTML fue reemplazado después por la versión EV3 de mensajería; su modelo integrado se conserva sin cambios. El [resultado histórico de reproducción](docs/evidencias/reproduccion_entrenamiento_2026-11-23.json) y las capturas con fecha del 23/nov corresponden a la versión anterior. Los PDF y la presentación de esa entrega también reflejan ese corte; para el recorrido y controles actuales, consultar el [guion EFT](docs/README-de-demo.md).
-
-El 26 de noviembre se reprodujeron los dos notebooks y se contrastaron el estimador anterior, el actual y el prototipo. La comprobación incluye las predicciones de una muestra fija de 1.000 citas. [Evidencia de la refactorización](docs/evidencias/refactorizacion_notebooks_2026-11-26.json)
-
-Toda la documentación técnica, estratégica y metodológica se encuentra centralizada en la carpeta [`docs/`](docs/):
-
-* **[`docs/INFORME_GENERAL_PROYECTO.md`](docs/INFORME_GENERAL_PROYECTO.md):** Informe general de desarrollo, etapas, metodología, bitácora del sprint, contingencia del Día 4 y resultados.
-* **[`docs/T01-documento.md`](docs/T01-documento.md):** Alcance, supuestos, matriz de riesgos (fuga de información, sesgos, transferencia de datos), restricciones operacionales y tablero Kanban del proyecto.
-* **[`docs/T02-problema_user_y_kpis.md`](docs/T02-problema_user_y_kpis.md):** Caracterización del usuario, valor esperado y umbrales cuantitativos de KPIs (calidad, desempeño M1-M3, operación O1-O2, gobernanza G1-G4).
-* **[`docs/T03-diccionario-datos.md`](docs/T03-diccionario-datos.md):** Ficha técnica de la fuente Kaggle y glosario de las 14 variables originales.
-* **[`docs/T04-calidad-datos.md`](docs/T04-calidad-datos.md):** Reporte de auditoría de datos, tratamiento de edades atípicas y coherencia temporal de fechas.
-* **[`docs/INFORME_MODELO_ML.md`](docs/INFORME_MODELO_ML.md):** Informe técnico completo del ciclo de vida del modelo ML, formulación matemática del suavizado bayesiano, curvas ROC/PR OOF e instrucciones de integración.
-* **[`docs/README-de-demo.md`](docs/README-de-demo.md):** Guion de la demo EFT, accesos ficticios y gobernanza.
-
----
-
-## ⚠️ Supuestos, Ética y Limitaciones
-
-1. **Decisión Humana y No Cancelación:** El sistema es una herramienta de soporte a la decisión (*decision support system*). Bajo ningún motivo una predicción algorítmica debe derivar en la cancelación unilateral o reasignación de citas de un paciente.
-2. **Contexto Geográfico de los Datos:** El dataset proviene de la red de salud pública de Vitória, Espírito Santo, Brasil (2016). Su aplicación en otros contextos (por ejemplo, el sistema de salud en Chile) constituye una prueba de concepto académica que requiere reentrenamiento y calibración con datos demográficos locales antes de un piloto clínico.
-3. **Tratamiento de la Variable `SMS_received`:** El envío de SMS es una acción previa a la consulta. En escenarios donde el triage predictivo deba realizarse antes de programar recordatorios, el modelo debe evaluarse prescindiendo de dicha variable para evitar fugas de intervención.
-4. **Predicción vs. Causalidad:** Un puntaje de alto riesgo (*scoring*) o un valor elevado de Lift@20 demuestran que el algoritmo concentra con éxito a los pacientes inasistentes; sin embargo, validar si el contacto telefónico reduce efectivamente la inasistencia requiere ensayos controlados aleatorizados (*A/B testing* en producción).
 
 ---
 
