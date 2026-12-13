@@ -94,7 +94,7 @@ El proyecto culmina en la interfaz interactiva autónoma contenida en **[index_p
 * **Persistencia Local:** Las acciones registradas (llamadas, confirmaciones, notas de seguimiento) se guardan en `localStorage` del navegador.
 * **Mensajería simulada:** Permite editar plantillas, simular los estados de entrega de Twilio, consultar intentos y reintentar. La entregabilidad O2 usa entregas confirmadas / intentos enviados. No envía SMS reales ni se conecta a Twilio.
 
-[Presentación del Examen Final Transversal (15 diapositivas)](docs/Hospital_Aurora_EFT.pptx)
+[Presentación del Examen Final Transversal (14 diapositivas)](docs/Hospital_Aurora_EFT.pptx)
 
 ### Guion de Demostración (3 Minutos)
 
