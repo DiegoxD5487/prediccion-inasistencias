@@ -10,11 +10,11 @@ Si el equipo de coordinación puede contactar a 20 de cada 100 personas, ¿qué 
 
 | Material | Contenido |
 | --- | --- |
-| [Informe ejecutivo en PDF](docs/Informe_EFT_Hospital_Aurora.pdf) y [Word](docs/Informe_EFT_Hospital_Aurora.docx) | Factibilidad, requisitos priorizados, costos, riesgos y matriz de los siete indicadores de la pauta. |
+| [Informe final en PDF](docs/Informe_EFT_Hospital_Aurora.pdf) y [Word](docs/Informe_EFT_Hospital_Aurora.docx) | Informe ejecutivo de ocho páginas con el alcance, la ejecución del proyecto, la evaluación del modelo, los controles de privacidad, los costos, los riesgos y las conclusiones. |
 | [Presentación del EFT](docs/Hospital_Aurora_EFT.pptx) | 15 diapositivas para una exposición de 10 minutos, con capturas de Jira y del sistema. |
 | [Agenda interactiva](index_prototipo.html) | Modelo integrado, explicación del riesgo, escenarios hipotéticos y seguimiento de contactos. |
 | [Seguimiento en Jira](docs/evidencias/Jira_EFT_2026-12-12.md) y [control de desviaciones](output/pdf/Registro_Control_Desviaciones_Actualizado.pdf) | Avance por tarea, desviación de T06 y T07 y medidas de recuperación. |
-| [Requisitos de privacidad](docs/EFT_privacidad_y_validacion.md) y [resultados de las pruebas](docs/evidencias/verificacion_prototipo_eft.json) | Cambios posteriores a la EV3, permisos simulados y comparación de predicciones. |
+| [Requisitos de privacidad](docs/EFT_privacidad_y_validacion.md) y [resultados de las pruebas](docs/evidencias/verificacion_prototipo_eft.json) | Controles de acceso, adaptación de la ficha y verificación de las predicciones. |
 
 ## Cómo probar la agenda
 
@@ -33,7 +33,7 @@ La base pública de Brasil de 2016 contiene 110.527 citas. Tras excluir seis reg
 | --- | --- | --- |
 | Ausencias en el 20 % de citas con mayor riesgo | 40,28 % | La lista concentra aproximadamente el doble de ausencias que una selección aleatoria del mismo tamaño. |
 | Lift del primer 20 % | 2,014 por paciente y 1,888 en la evaluación temporal | Ambas evaluaciones históricas superan la meta de 1,50. Falta validar con datos locales. |
-| Pruebas funcionales | 14 de 14 aprobadas | Los 12 puntajes y los 24 escenarios evaluados coincidieron con la EV3. |
+| Pruebas funcionales | 14 de 14 aprobadas | Los 12 puntajes y los 24 escenarios evaluados coincidieron con los valores de referencia. |
 
 El modelo estima el riesgo de una cita. Para conocer el efecto de los recordatorios sobre la asistencia se propone un piloto supervisado con un grupo comparador y el mismo cupo de contactos.
 
@@ -41,9 +41,9 @@ El modelo estima el riesgo de una cita. Para conocer el efecto de los recordator
 
 El equipo aplicó PMBOK para delimitar la entrega, CRISP-DM para organizar el análisis, DAMA-DMBOK para documentar y validar datos y Kanban para seguir tareas en Jira. Durante las seis jornadas de noviembre, una interrupción retrasó el análisis y el modelo de referencia. El equipo redistribuyó el trabajo y retomó la evaluación el 20 de noviembre.
 
-Al **12 de diciembre de 2026**, Jira registraba **16 de 17 tareas finalizadas (94,1 %)**. La presentación de la EV3 (T13) y la mejora de privacidad (T16) estaban cerradas. La exposición del EFT (T17) seguía en curso. Este porcentaje considera tareas con igual peso y excluye las épicas.
+Al **12 de diciembre de 2026**, Jira registraba **16 de 17 tareas finalizadas (94,1 %)**. La única tarea en curso era la exposición del EFT (T17). Este porcentaje considera tareas con igual peso y excluye las épicas.
 
-Tras la EV3 se amplió la ficha y se ocultaron los nombres durante la priorización para mitigar el sesgo de confirmación. La consulta del teléfono se limita a una cita. La vista nominal exige autorización de dirección o jefatura, registra accesos y se bloquea por inactividad. Su efecto sobre las decisiones del personal sigue pendiente de evaluación con usuarios.
+La agenda muestra una ficha ampliada y oculta los nombres durante la priorización para mitigar el sesgo de confirmación. La consulta del teléfono se limita a una cita. La vista nominal exige autorización de dirección o jefatura, registra accesos y se bloquea por inactividad. Su efecto sobre las decisiones del personal sigue pendiente de evaluación con usuarios.
 
 El análisis financiero compara **$4.130.230 CLP** para SMS con apoyo puntual y **$4.891.467 CLP** para llamadas manuales durante el primer año, bajo el supuesto de 2.000 contactos. La diferencia es una estimación. Antes de operar se deben cotizar la integración y los reintentos, validar los requisitos con el hospital y aplicar controles de seguridad en servidor.
 
